@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#198 Whiteboard Drawing App — Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="40" height="30" rx="3" fill="none" stroke="#0f766e" stroke-width="3"/><path d="M10 28 Q18 12 24 22 T38 16" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round"/><path d="M16 42 L20 36 M32 42 L28 36" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/></svg>
+    <div>
+      <h1>#198 Whiteboard Drawing App</h1>
+      <p class="sub">Advanced / Canvas sketch board with shapes, text, fill and a saved-board gallery</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="undoBtn" type="button">Undo</button>
+    <button id="redoBtn" type="button">Redo</button>
+    <button id="clearBtn" type="button" class="danger">Clear</button>
+    <button id="exportBtn" type="button" class="primary">Export PNG</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="toolbar" aria-label="Drawing tools">
+    <h2>Tools</h2>
+    <div class="tool-grid" id="toolGrid">
+      <button type="button" data-tool="pen" class="tool active">Pen</button>
+      <button type="button" data-tool="brush" class="tool">Brush</button>
+      <button type="button" data-tool="eraser" class="tool">Eraser</button>
+      <button type="button" data-tool="line" class="tool">Line</button>
+      <button type="button" data-tool="rect" class="tool">Rectangle</button>
+      <button type="button" data-tool="circle" class="tool">Circle</button>
+      <button type="button" data-tool="arrow" class="tool">Arrow</button>
+      <button type="button" data-tool="text" class="tool">Text</button>
+      <button type="button" data-tool="fill" class="tool">Fill</button>
+      <button type="button" data-tool="pan" class="tool">Pan</button>
+    </div>
+
+    <h2>Colour</h2>
+    <div class="swatches" id="swatches"></div>
+    <label class="field">Custom colour
+      <input type="color" id="colorInput" value="#111827">
+    </label>
+
+    <label class="field">Stroke size <span id="sizeVal">4</span> px
+      <input type="range" id="sizeInput" min="1" max="40" value="4">
+    </label>
+    <label class="field">Brush opacity <span id="opacityVal">45</span>%
+      <input type="range" id="opacityInput" min="10" max="100" value="45">
+    </label>
+    <label class="check"><input type="checkbox" id="fillShape"> Fill shapes</label>
+
+    <label class="field">Text to place (Text tool, then click board)
+      <input type="text" id="textInput" maxlength="80" placeholder="Type text here">
+    </label>
+    <label class="field">Text size
+      <select id="textSize"><option>20</option><option selected>32</option><option>48</option><option>72</option></select>
+    </label>
+
+    <h2>View</h2>
+    <div class="row">
+      <button id="zoomOut" type="button">Zoom -</button>
+      <span id="zoomVal">100%</span>
+      <button id="zoomIn" type="button">Zoom +</button>
+      <button id="zoomFit" type="button">Fit</button>
+    </div>
+    <p class="hint">Zoom scales the board view. Use the Pan tool to drag the view around when zoomed in.</p>
+
+    <h2>Save board</h2>
+    <label class="field">Board name
+      <input type="text" id="boardName" maxlength="60" placeholder="e.g. Lesson sketch">
+    </label>
+    <button id="saveBtn" type="button" class="primary wide">Save to gallery</button>
+    <p class="hint" id="saveMsg" role="status"></p>
+  </aside>
+
+  <section class="stage-wrap">
+    <div class="stage" id="stage">
+      <canvas id="board" width="1600" height="1000"></canvas>
+    </div>
+    <section class="gallery">
+      <h2>Saved boards <span class="muted">(stored in this browser only)</span></h2>
+      <div id="galleryGrid" class="gallery-grid"></div>
+      <p id="galleryEmpty" class="hint">No saved boards yet. Draw something and press "Save to gallery".</p>
+    </section>
+  </section>
+</main>
+
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
